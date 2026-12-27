@@ -7,10 +7,10 @@ use axi::lite::{AxiLite, Subordinate, OKAY};
 // both offered, a read returns the register one cycle after its address.
 entity Register { clk: Bit in, bus: AxiLite<32, 32> Subordinate }
 impl Register {
-    let value: unsigned[32] = 0;
+    let value: unsigned<32> = 0;
     let bvalid: Bit = '0';
     let rvalid: Bit = '0';
-    let rdata: unsigned[32] = 0;
+    let rdata: unsigned<32> = 0;
     let take_write: Bit;
     let take_read: Bit;
     take_write = bus.awvalid and bus.wvalid and not bvalid;

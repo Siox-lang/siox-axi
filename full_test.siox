@@ -7,11 +7,11 @@ use axi::full::{Axi4, Subordinate, OKAY};
 // transaction ID on the response and marks every read beat as the last.
 entity Register { clk: Bit in, bus: Axi4<4, 32, 32> Subordinate }
 impl Register {
-    let value: unsigned[32] = 0;
-    let bid: unsigned[4] = 0;
+    let value: unsigned<32> = 0;
+    let bid: unsigned<4> = 0;
     let bvalid: Bit = '0';
-    let rid: unsigned[4] = 0;
-    let rdata: unsigned[32] = 0;
+    let rid: unsigned<4> = 0;
+    let rdata: unsigned<32> = 0;
     let rvalid: Bit = '0';
     let take_write: Bit;
     let take_read: Bit;

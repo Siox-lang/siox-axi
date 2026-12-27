@@ -7,10 +7,10 @@ use axi::lite::{AxiLite, Subordinate, Interconnect, OKAY, DECERR};
 // both offered, a read returns the register one cycle after its address.
 entity Register { clk: Bit in, bus: AxiLite<32, 32> Subordinate }
 impl Register {
-    let value: unsigned[32] = 0;
+    let value: unsigned<32> = 0;
     let bvalid: Bit = '0';
     let rvalid: Bit = '0';
-    let rdata: unsigned[32] = 0;
+    let rdata: unsigned<32> = 0;
     let take_write: Bit;
     let take_read: Bit;
     take_write = bus.awvalid and bus.wvalid and not bvalid;
@@ -44,7 +44,7 @@ impl Register {
 // Two registers behind the interconnect, 4 KiB apart.
 entity System { clk: Bit in, up: AxiLite<32, 32> Subordinate }
 impl System {
-    let down: AxiLite<32, 32>[2];
+    let down: [AxiLite<32, 32>; 2];
     let bus: Interconnect<32, 32, 2, 12> = { .clk = clk, .up = up, .down = down };
     let r0: Register = { .clk = clk, .bus = down[0] };
     let r1: Register = { .clk = clk, .bus = down[1] };
@@ -76,6 +76,7 @@ impl LiteInterconnectTest {
             if aw_taken == '1' { bus.awvalid = '0'; }
             if w_taken == '1' { bus.wvalid = '0'; }
         }
+        await 1ns;
         assert!(bus.awvalid == '0' and bus.wvalid == '0', "both write channels were taken");
     }
     // Read them back.

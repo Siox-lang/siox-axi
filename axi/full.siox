@@ -12,46 +12,46 @@ use std::bits::unsigned;
 
 pub struct Axi4<I: integer, A: integer, D: integer> {
     // Write address channel.
-    pub awid: unsigned[I],
-    pub awaddr: unsigned[A],
-    pub awlen: unsigned[8],
-    pub awsize: unsigned[3],
-    pub awburst: unsigned[2],
+    pub awid: unsigned<I>,
+    pub awaddr: unsigned<A>,
+    pub awlen: unsigned<8>,
+    pub awsize: unsigned<3>,
+    pub awburst: unsigned<2>,
     pub awlock: Bit,
-    pub awcache: unsigned[4],
-    pub awprot: unsigned[3],
-    pub awqos: unsigned[4],
-    pub awregion: unsigned[4],
+    pub awcache: unsigned<4>,
+    pub awprot: unsigned<3>,
+    pub awqos: unsigned<4>,
+    pub awregion: unsigned<4>,
     pub awvalid: Bit,
     pub awready: Bit,
     // Write data channel.
-    pub wdata: unsigned[D],
-    pub wstrb: unsigned[D / 8],
+    pub wdata: unsigned<D>,
+    pub wstrb: unsigned<D / 8>,
     pub wlast: Bit,
     pub wvalid: Bit,
     pub wready: Bit,
     // Write response channel.
-    pub bid: unsigned[I],
-    pub bresp: unsigned[2],
+    pub bid: unsigned<I>,
+    pub bresp: unsigned<2>,
     pub bvalid: Bit,
     pub bready: Bit,
     // Read address channel.
-    pub arid: unsigned[I],
-    pub araddr: unsigned[A],
-    pub arlen: unsigned[8],
-    pub arsize: unsigned[3],
-    pub arburst: unsigned[2],
+    pub arid: unsigned<I>,
+    pub araddr: unsigned<A>,
+    pub arlen: unsigned<8>,
+    pub arsize: unsigned<3>,
+    pub arburst: unsigned<2>,
     pub arlock: Bit,
-    pub arcache: unsigned[4],
-    pub arprot: unsigned[3],
-    pub arqos: unsigned[4],
-    pub arregion: unsigned[4],
+    pub arcache: unsigned<4>,
+    pub arprot: unsigned<3>,
+    pub arqos: unsigned<4>,
+    pub arregion: unsigned<4>,
     pub arvalid: Bit,
     pub arready: Bit,
     // Read data channel.
-    pub rid: unsigned[I],
-    pub rdata: unsigned[D],
-    pub rresp: unsigned[2],
+    pub rid: unsigned<I>,
+    pub rdata: unsigned<D>,
+    pub rresp: unsigned<2>,
     pub rlast: Bit,
     pub rvalid: Bit,
     pub rready: Bit
@@ -107,24 +107,24 @@ pub const DECERR: integer = 3;
 pub entity Interconnect<I: integer, A: integer, D: integer, M: integer, N: integer,
                         REGION: integer> {
     clk: Bit in,
-    up: Axi4<I, A, D>[M] Subordinate,
-    down: Axi4<I, A, D>[N] Manager
+    up: [Axi4<I, A, D>; M] Subordinate,
+    down: [Axi4<I, A, D>; N] Manager
 }
 
 impl<I: integer, A: integer, D: integer, M: integer, N: integer, REGION: integer>
     Interconnect<I, A, D, M, N, REGION> {
     // Write path: phase (0 arbitrate, 1 AW, 2 W, 3 B), its Manager and target.
-    let wphase: unsigned[2] = 0;
+    let wphase: unsigned<2> = 0;
     let wowner: integer<0..(M - 1)> = 0;
-    let wtarget: unsigned[A] = 0;
-    let wid: unsigned[I] = 0;
+    let wtarget: unsigned<A> = 0;
+    let wid: unsigned<I> = 0;
     // Read path: phase (0 arbitrate, 1 AR, 2 R), plus the beats a decode
     // error still owes.
-    let rphase: unsigned[2] = 0;
+    let rphase: unsigned<2> = 0;
     let rowner: integer<0..(M - 1)> = 0;
-    let rtarget: unsigned[A] = 0;
-    let rid: unsigned[I] = 0;
-    let rleft: unsigned[8] = 0;
+    let rtarget: unsigned<A> = 0;
+    let rid: unsigned<I> = 0;
+    let rleft: unsigned<8> = 0;
 
     // The selected Subordinate's side of each handshake, or this
     // interconnect's own answer for an unmapped address.

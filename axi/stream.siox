@@ -10,9 +10,9 @@ module axi::stream;
 use std::bits::unsigned;
 
 pub struct AxiStream<D: integer> {
-    pub tdata: unsigned[D],
-    pub tstrb: unsigned[D / 8],
-    pub tkeep: unsigned[D / 8],
+    pub tdata: unsigned<D>,
+    pub tstrb: unsigned<D / 8>,
+    pub tkeep: unsigned<D / 8>,
     pub tlast: Bit,
     pub tvalid: Bit,
     pub tready: Bit
@@ -38,14 +38,14 @@ pub entity RegisterSlice<D: integer> {
 
 impl<D: integer> RegisterSlice<D> {
     let valid: Bit = '0';
-    let data: unsigned[D] = 0;
-    let strb: unsigned[D / 8] = 0;
-    let keep: unsigned[D / 8] = 0;
+    let data: unsigned<D> = 0;
+    let strb: unsigned<D / 8> = 0;
+    let keep: unsigned<D / 8> = 0;
     let last: Bit = '0';
     let skid: Bit = '0';
-    let skid_data: unsigned[D] = 0;
-    let skid_strb: unsigned[D / 8] = 0;
-    let skid_keep: unsigned[D / 8] = 0;
+    let skid_data: unsigned<D> = 0;
+    let skid_strb: unsigned<D / 8> = 0;
+    let skid_keep: unsigned<D / 8> = 0;
     let skid_last: Bit = '0';
 
     step: process {
@@ -81,10 +81,10 @@ pub entity Fifo<D: integer, DEPTH: integer> {
 }
 
 impl<D: integer, DEPTH: integer> Fifo<D, DEPTH> {
-    let data: unsigned[D][DEPTH];
-    let strb: unsigned[D / 8][DEPTH];
-    let keep: unsigned[D / 8][DEPTH];
-    let last: Bit[DEPTH];
+    let data: [unsigned<D>; DEPTH];
+    let strb: [unsigned<D / 8>; DEPTH];
+    let keep: [unsigned<D / 8>; DEPTH];
+    let last: [Bit; DEPTH];
     let head: integer = 0;
     let tail: integer = 0;
     let count: integer = 0;

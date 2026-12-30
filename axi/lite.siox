@@ -11,27 +11,27 @@ use std::bits::unsigned;
 
 pub struct AxiLite<A: integer, D: integer> {
     // Write address channel.
-    pub awaddr: unsigned[A],
-    pub awprot: unsigned[3],
+    pub awaddr: unsigned<A>,
+    pub awprot: unsigned<3>,
     pub awvalid: Bit,
     pub awready: Bit,
     // Write data channel.
-    pub wdata: unsigned[D],
-    pub wstrb: unsigned[D / 8],
+    pub wdata: unsigned<D>,
+    pub wstrb: unsigned<D / 8>,
     pub wvalid: Bit,
     pub wready: Bit,
     // Write response channel.
-    pub bresp: unsigned[2],
+    pub bresp: unsigned<2>,
     pub bvalid: Bit,
     pub bready: Bit,
     // Read address channel.
-    pub araddr: unsigned[A],
-    pub arprot: unsigned[3],
+    pub araddr: unsigned<A>,
+    pub arprot: unsigned<3>,
     pub arvalid: Bit,
     pub arready: Bit,
     // Read data channel.
-    pub rdata: unsigned[D],
-    pub rresp: unsigned[2],
+    pub rdata: unsigned<D>,
+    pub rresp: unsigned<2>,
     pub rvalid: Bit,
     pub rready: Bit
 }
@@ -67,18 +67,18 @@ pub const DECERR: integer = 3;
 pub entity Interconnect<A: integer, D: integer, N: integer, REGION: integer> {
     clk: Bit in,
     up: AxiLite<A, D> Subordinate,
-    down: AxiLite<A, D>[N] Manager
+    down: [AxiLite<A, D>; N] Manager
 }
 
 impl<A: integer, D: integer, N: integer, REGION: integer> Interconnect<A, D, N, REGION> {
     // Write path: the target and which of AW/W it has accepted.
     let wbusy: Bit = '0';
-    let wtarget: unsigned[A] = 0;
+    let wtarget: unsigned<A> = 0;
     let aw_done: Bit = '0';
     let w_done: Bit = '0';
     // Read path.
     let rbusy: Bit = '0';
-    let rtarget: unsigned[A] = 0;
+    let rtarget: unsigned<A> = 0;
     let ar_done: Bit = '0';
 
     track: process {

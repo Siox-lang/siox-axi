@@ -40,7 +40,7 @@ use axi::lite::{AxiLite, Subordinate, Interconnect};
 
 entity Soc { clk: Bit in, cpu: AxiLite<32, 32> Subordinate }
 impl Soc {
-    let peripherals: AxiLite<32, 32>[2];
+    let peripherals: [AxiLite<32, 32>; 2];
     let bus: Interconnect<32, 32, 2, 12> = { .clk = clk, .up = cpu, .down = peripherals };
     let uart: Uart = { .clk = clk, .bus = peripherals[0] };   // 0x0000
     let gpio: Gpio = { .clk = clk, .bus = peripherals[1] };   // 0x1000
@@ -66,4 +66,4 @@ Each `*_test.siox` drives an endpoint or component from a testbench:
 sioxc --std <sioxc>/std --test lite_test.siox -o lite_test && ./lite_test
 ```
 
-Needs a `sioxc` with Siox-lang/sioxc#69: arrays of view ports.
+Needs a `sioxc` with Siox-lang/sioxc#1091 (2026-12-27) or later.
